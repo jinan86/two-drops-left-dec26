@@ -23,6 +23,8 @@ def validate(text):
         raise ValueError("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must fit on a single line")
+    if text != text.strip():
+        raise ValueError("entry must not carry padding spaces")
     if text.encode("utf-8").decode("utf-8") != text:
         raise ValueError("entry must round-trip as UTF-8")
     return True
