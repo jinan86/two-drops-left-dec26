@@ -23,6 +23,11 @@ def validate(text):
         raise ValueError("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must fit on a single line")
+    # Reject tabs, other C0 controls, DEL, and Unicode line/paragraph
+    # separators too: some renderers treat them as breaks even though
+    # they are not "\n", which would quietly break the one-line gate.
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F or ch in "\u2028\u2029" for ch in text):
+        raise ValueError("entry must not contain control or line-separator characters")
     if text != text.strip():
         raise ValueError("entry must not carry padding spaces")
     if text.encode("utf-8").decode("utf-8") != text:
